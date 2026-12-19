@@ -6,6 +6,7 @@ import '../core/theme.dart';
 import '../models/entry.dart';
 import '../state/wallet_scope.dart';
 import '../widgets/money_input.dart';
+import '../widgets/submit_button.dart';
 
 class AddEntryScreen extends StatefulWidget {
   const AddEntryScreen({super.key});
@@ -105,12 +106,10 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
             onTap: _pickDate,
           ),
           const SizedBox(height: 20),
-          FilledButton(
+          SubmitButton(
             style: primaryButtonStyle,
-            onPressed: _save,
-            child: Text(
-              _kind == EntryKind.expense ? 'حفظ المصروف' : 'حفظ الدخل',
-            ),
+            onSubmit: _save,
+            label: _kind == EntryKind.expense ? 'حفظ المصروف' : 'حفظ الدخل',
           ),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wallet_app/app.dart';
+import 'package:wallet_app/models/entry.dart';
 import 'package:wallet_app/state/wallet.dart';
 
 import 'support/fake_store.dart';
@@ -135,4 +136,47 @@ void main() {
     await tap(tester, 'إعادة المحاولة');
     expect(find.text('المتبقي هذا الشهر'), findsOneWidget);
   });
+
+  testWidgets('a double tap saves an entry only once', (tester) async {
+    final store = FakeStore({
+      'income': '10000',
+    }, const Duration(milliseconds: 50));
+    await openApp(tester, store);
+    await tap(tester, 'إضافة عملية');
+    await tester.enterText(field('المبلغ'), '5');
+    await tester.enterText(field('الوصف'), 'قهوة');
+    await tester.tap(find.text('حفظ المصروف'));
+    await tester.pump(const Duration(milliseconds: 20));
+    await tester.tap(find.text('حفظ المصروف'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('المتبقي هذا الشهر'), findsOneWidget);
+    expect(find.text('قهوة'), findsOneWidget);
+  });
+
+  for (final (amount, textScale) in [(20000.0, 2.0), (123456789012.55, 1.0)]) {
+    testWidgets('every tab fits $amount at text scale $textScale', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final store = FakeStore();
+      final wallet = Wallet(store: store);
+      await wallet.updateSettings(income: amount, savingsTarget: amount);
+      await wallet.addGoal(name: 'سفر', target: amount);
+      await wallet.addEntry(
+        title: 'إيجار',
+        amount: amount,
+        date: DateTime.now(),
+        category: 'فواتير',
+        kind: EntryKind.expense,
+      );
+      await openApp(tester, store);
+      for (final tab in ['العمليات', 'التحليل', 'حسابي', 'الرئيسية']) {
+        await tap(tester, tab);
+      }
+      await tap(tester, 'الأهداف');
+      expect(find.text('سفر'), findsOneWidget);
+    });
+  }
 }

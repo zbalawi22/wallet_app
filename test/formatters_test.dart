@@ -38,5 +38,11 @@ void main() {
   test('money shows decimals only when needed', () {
     expect(formatMoney(350), '350 ج.م');
     expect(formatMoney(12.5), '12.50 ج.م');
+    expect(formatMoney(-1250), '-1250 ج.م');
+  });
+
+  test('money hides floating point leftovers', () {
+    expect(formatMoney(100.3 - 100.1 - 0.2), '0 ج.م');
+    expect(formatMoney(0.3 - 0.1 - 0.2), '0 ج.م');
   });
 }

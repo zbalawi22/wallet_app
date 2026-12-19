@@ -79,7 +79,7 @@ class _CategoryBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(total.category),
+            Expanded(child: Text(total.category)),
             Text(
               formatMoney(total.amount),
               style: const TextStyle(fontSize: 12, color: Colors.black54),

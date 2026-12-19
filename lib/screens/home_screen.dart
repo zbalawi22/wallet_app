@@ -6,6 +6,7 @@ import '../state/wallet.dart';
 import '../state/wallet_scope.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/entry_tile.dart';
+import '../widgets/money_text.dart';
 import '../widgets/progress_bar.dart';
 import '../widgets/screen_header.dart';
 import '../widgets/section_title.dart';
@@ -91,8 +92,8 @@ class _BalanceCard extends StatelessWidget {
           style: TextStyle(color: Colors.white70),
         ),
         const SizedBox(height: 7),
-        Text(
-          formatMoney(wallet.balance),
+        MoneyText(
+          wallet.balance,
           style: const TextStyle(
             color: Colors.white,
             fontSize: 30,
@@ -103,7 +104,12 @@ class _BalanceCard extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('نسبة الادخار', style: TextStyle(color: Colors.white70)),
+            const Expanded(
+              child: Text(
+                'نسبة الادخار',
+                style: TextStyle(color: Colors.white70),
+              ),
+            ),
             Text(
               formatPercent(wallet.savingsRate),
               style: const TextStyle(
@@ -152,8 +158,8 @@ class _MetricCard extends StatelessWidget {
             label,
             style: const TextStyle(color: Colors.black54, fontSize: 12),
           ),
-          Text(
-            formatMoney(value),
+          MoneyText(
+            value,
             style: TextStyle(color: color, fontWeight: FontWeight.bold),
           ),
         ],
@@ -183,10 +189,12 @@ class _SavingsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                wallet.hasSavingsTarget
-                    ? 'هدفك: ${formatMoney(target)}'
-                    : 'لم تحدد هدفًا بعد',
+              Expanded(
+                child: Text(
+                  wallet.hasSavingsTarget
+                      ? 'هدفك: ${formatMoney(target)}'
+                      : 'لم تحدد هدفًا بعد',
+                ),
               ),
               Text(
                 formatPercent(progress),

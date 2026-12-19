@@ -4,9 +4,13 @@ import '../core/categories.dart';
 import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../models/entry.dart';
+import 'money_text.dart';
 
 class EntryTile extends StatelessWidget {
   const EntryTile({super.key, required this.entry});
+
+  /// Leaves room for the title next to very large amounts.
+  static const _maxAmountWidth = 140.0;
 
   final Entry entry;
 
@@ -26,9 +30,13 @@ class EntryTile extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text('${entry.category} · ${formatDate(entry.date)}'),
-      trailing: Text(
-        '${isExpense ? '−' : '+'} ${formatMoney(entry.amount)}',
-        style: TextStyle(color: color, fontWeight: FontWeight.bold),
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxAmountWidth),
+        child: MoneyText(
+          entry.amount,
+          prefix: isExpense ? '− ' : '+ ',
+          style: TextStyle(color: color, fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }

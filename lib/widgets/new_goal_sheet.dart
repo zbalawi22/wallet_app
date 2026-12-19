@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/formatters.dart';
 import '../state/wallet_scope.dart';
 import 'money_input.dart';
+import 'submit_button.dart';
 
 class NewGoalSheet extends StatefulWidget {
   const NewGoalSheet({super.key});
@@ -64,7 +65,7 @@ class _NewGoalSheetState extends State<NewGoalSheet> {
           const SizedBox(height: 12),
           MoneyInput(controller: _target, label: 'المبلغ المطلوب'),
           const SizedBox(height: 14),
-          FilledButton(onPressed: _save, child: const Text('حفظ الهدف')),
+          SubmitButton(onSubmit: _save, label: 'حفظ الهدف'),
         ],
       ),
     ),

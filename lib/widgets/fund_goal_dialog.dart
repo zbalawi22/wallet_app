@@ -4,6 +4,7 @@ import '../core/formatters.dart';
 import '../models/goal.dart';
 import '../state/wallet_scope.dart';
 import 'money_input.dart';
+import 'submit_button.dart';
 
 class FundGoalDialog extends StatefulWidget {
   const FundGoalDialog({super.key, required this.goal});
@@ -43,7 +44,7 @@ class _FundGoalDialogState extends State<FundGoalDialog> {
         onPressed: () => Navigator.pop(context),
         child: const Text('إلغاء'),
       ),
-      FilledButton(onPressed: _save, child: const Text('حفظ')),
+      SubmitButton(onSubmit: _save, label: 'حفظ'),
     ],
   );
 }

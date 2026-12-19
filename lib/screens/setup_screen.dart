@@ -4,6 +4,7 @@ import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../state/wallet_scope.dart';
 import '../widgets/money_input.dart';
+import '../widgets/submit_button.dart';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key});
@@ -78,10 +79,10 @@ class _SetupScreenState extends State<SetupScreen> {
       ),
       const Spacer(),
       const SizedBox(height: 24),
-      FilledButton(
+      SubmitButton(
         style: primaryButtonStyle,
-        onPressed: _submit,
-        child: const Text('دخول إلى محفظتي'),
+        onSubmit: _submit,
+        label: 'دخول إلى محفظتي',
       ),
     ],
   );

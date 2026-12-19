@@ -1,8 +1,12 @@
 const currency = 'ج.م';
 
 /// Formats [value] without decimals when it is whole, otherwise with two.
-String formatNumber(double value) =>
-    value.toStringAsFixed(value == value.roundToDouble() ? 0 : 2);
+String formatNumber(double value) {
+  final text = value.toStringAsFixed(2);
+  // Sums of decimals can end up a hair away from zero, on either side.
+  if (text == '-0.00') return '0';
+  return text.endsWith('.00') ? text.substring(0, text.length - 3) : text;
+}
 
 String formatMoney(double value) => '${formatNumber(value)} $currency';
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/formatters.dart';
 import '../state/wallet_scope.dart';
 import 'money_input.dart';
+import 'submit_button.dart';
 
 /// Edits the monthly income and savings target.
 class SettingsDialog extends StatefulWidget {
@@ -67,7 +68,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
         onPressed: () => Navigator.pop(context),
         child: const Text('إلغاء'),
       ),
-      FilledButton(onPressed: _save, child: const Text('حفظ')),
+      SubmitButton(onSubmit: _save, label: 'حفظ'),
     ],
   );
 }
