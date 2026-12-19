@@ -28,7 +28,15 @@ flutter test
 
 ## البنية
 
-- `lib/main.dart`: النماذج، الحالة، الشاشات والواجهات.
-- `lib/local_store.dart`: جسر التخزين المحلي في Flutter.
+- `lib/main.dart` و`lib/app.dart`: نقطة البداية وإعداد التطبيق.
+- `lib/core/`: الألوان والتنسيق وقراءة المبالغ والتصنيفات.
+- `lib/models/`: نموذجا العملية والهدف.
+- `lib/state/`: حالة المحفظة وحساباتها وإتاحتها للشاشات.
+- `lib/data/local_store.dart`: جسر التخزين المحلي في Flutter.
+- `lib/screens/`: شاشات التطبيق.
+- `lib/widgets/`: العناصر المشتركة والنوافذ.
+- `test/`: اختبارات الحسابات والتخزين والواجهة.
 - `android/.../MainActivity.kt`: تخزين Android.
 - `ios/Runner/AppDelegate.swift`: تخزين iOS.
+
+التخزين مدعوم على Android وiOS فقط.
